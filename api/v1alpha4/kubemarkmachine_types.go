@@ -20,7 +20,7 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/api/resource"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-	clusterv1beta1 "sigs.k8s.io/cluster-api/api/core/v1beta1" //nolint:staticcheck
+	clusterv1beta2 "sigs.k8s.io/cluster-api/api/core/v1beta2" //nolint:staticcheck
 )
 
 // KubemarkExtendedResourceName defines names for KubemarkExtendedResourceList.
@@ -114,7 +114,7 @@ type KubemarkMachineStatus struct {
 
 	// Conditions defines current service state of the DockerMachine.
 	// +optional
-	Conditions clusterv1beta1.Conditions `json:"conditions,omitempty"`
+	Conditions clusterv1beta2.Conditions `json:"conditions,omitempty"`
 
 	// Initialization provides observations of the KubemarkMachine initialization process.
 	// NOTE: Fields in this struct are part of the Cluster API contract and are used to orchestrate initial Machine provisioning.
@@ -144,12 +144,12 @@ type KubemarkMachine struct {
 }
 
 // GetConditions returns the set of conditions for this object.
-func (c *KubemarkMachine) GetConditions() clusterv1beta1.Conditions {
+func (c *KubemarkMachine) GetConditions() clusterv1beta2.Conditions {
 	return c.Status.Conditions
 }
 
 // SetConditions sets the conditions on this object.
-func (c *KubemarkMachine) SetConditions(conditions clusterv1beta1.Conditions) {
+func (c *KubemarkMachine) SetConditions(conditions clusterv1beta2.Conditions) {
 	c.Status.Conditions = conditions
 }
 
